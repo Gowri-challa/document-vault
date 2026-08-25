@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: document-vault-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: document_vault
+      POSTGRES_PASSWORD: document_vault
+      POSTGRES_DB: document_vault
+    ports:
+      - "55433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
