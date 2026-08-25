@@ -48,3 +48,12 @@ document-vault/
 ├── package.json
 ├── tsconfig.json
 └── README.md
+## Tradeoffs
+
+The implementation intentionally favors a simple design that matches the assignment scope:
+
+- PostgreSQL is used directly through Prisma without adding a caching layer or search service.
+- Substring search uses PostgreSQL text matching instead of introducing a dedicated search engine.
+- Resolver unit tests mock Prisma to isolate business behavior, while the integration test uses the real Dockerized PostgreSQL database.
+- Cursor pagination uses the document ID together with deterministic ordering, keeping pagination simple without introducing additional pagination infrastructure.
+- Authentication, RBAC, caching, deployment, and other infrastructure are intentionally excluded because they are outside the requested scope.
